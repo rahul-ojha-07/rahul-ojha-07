@@ -1,28 +1,70 @@
 <template>
-  <section id="about" class="about-section">
-    <div class="about-content">
-      <h2>About Me</h2>
-      <p>
-        I am a passionate Software Engineer with over 4 years of experience in backend development.
-        My journey began with a fascination for problem-solving and coding. I specialize in Java, Spring Boot, and various database technologies, continuously striving to learn and adapt to new challenges.
-      </p>
-      <p>
-        As an experienced <b>Software Engineer / Java Developer / Back-end Engineer</b>, I have a strong track record of designing and implementing scalable and efficient solutions. I am proficient in coding, debugging, and optimizing backend systems for seamless application functionality.
-      </p>
+  <section id="about" class="section-wrapper about-section" aria-label="About me">
+    <div v-if="aboutData.metrics?.length" class="metrics-grid">
+      <div v-for="metric in aboutData.metrics" :key="metric.label" class="metric-card">
+        <div class="metric-value">{{ metric.value }}</div>
+        <div class="metric-label">{{ metric.label }}</div>
+        <div class="metric-desc">{{ metric.description }}</div>
+      </div>
+    </div>
 
-      <h3>Skills</h3>
-      <ul class="skills-list">
-        <li v-for="skill in skills" :key="skill">{{ skill }}</li>
-      </ul>
+    <div class="about-intro">
+      <img src="@/assets/undraw/software-engineer.svg" alt="" loading="lazy" width="960" height="616" />
+      <div class="section-header">
+        <span class="section-tag">About Me</span>
+        <h2>{{ aboutData.headline || 'About my work' }}</h2>
+        <p v-for="(paragraph, index) in aboutData.paragraphs" :key="index">
+          {{ paragraph }}
+        </p>
+      </div>
+    </div>
 
-      <h3>Contact Me</h3>
-      <p>
-        If you'd like to get in touch, feel free to reach out via the <a href="#contact" class="contact-link smooth-link">Contact</a> section.
-      </p>
+    <!-- Skills Section with Category Filter -->
+    <div class="skills-block">
+      <div class="skills-header">
+        <h3>Technical skills</h3>
+
+        <!-- Category Filter Tabs -->
+        <div class="category-tabs" role="tablist">
+          <button
+            type="button"
+            class="tab-btn"
+            :class="{ active: selectedCategory === 'all' }"
+            @click="selectedCategory = 'all'"
+            role="tab"
+            :aria-selected="selectedCategory === 'all'"
+          >
+            <i class="fas fa-th-large"></i> All Skills
+          </button>
+          <button
+            v-for="cat in skillsData.categories"
+            :key="cat.id"
+            type="button"
+            class="tab-btn"
+            :class="{ active: selectedCategory === cat.id }"
+            @click="selectedCategory = cat.id"
+            role="tab"
+            :aria-selected="selectedCategory === cat.id"
+          >
+            <i :class="cat.icon"></i> {{ cat.name }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Skills Badges Grid -->
+      <div class="skills-badges-grid">
+        <div
+          v-for="(skill, idx) in displayedSkills"
+          :key="idx"
+          class="skill-chip"
+        >
+          <span class="chip-dot"></span>
+          <span class="chip-name">{{ skill }}</span>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <script src="./AboutSection.js"></script>
-
 <style src="./AboutSection.scss" lang="scss"></style>

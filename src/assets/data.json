@@ -1,0 +1,298 @@
+{
+  "sectionVisibility": {
+    "home": true,
+    "about": true,
+    "experience": true,
+    "projects": true,
+    "articles": true,
+    "education": true,
+    "faq": true,
+    "contact": true
+  },
+  "profile": {
+    "name": "Rahul Ojha",
+    "shortName": "Rahul",
+    "title": "Senior Software Engineer",
+    "subtitle": "Specializing in High-Throughput Microservices & Cloud Architecture",
+    "location": "Bengaluru, Karnataka, India",
+    "company": "Morgan Stanley",
+    "avatar": "profile.jpeg",
+    "resumeUrl": "https://nextcloud-zo0ww4sokwgo80w80sg80k8c.rahulojha.in/s/WqGze96QCeTFHZp",
+    "availability": "Open to backend & cloud engineering roles",
+    "typewriterRoles": [
+      "Senior Software Engineer",
+      "Java & Spring Boot Specialist",
+      "Distributed Systems Engineer",
+      "Cloud & Kubernetes Architect"
+    ],
+    "bio": "I build backend systems for financial services at Morgan Stanley in Bengaluru. My work spans Java microservices, real-time event streaming, and cloud infrastructure.",
+    "socialLinks": [
+      { "platform": "GitHub", "url": "https://github.com/rahul-ojha-07", "icon": "fab fa-github" },
+      { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/rahulojha07", "icon": "fab fa-linkedin-in" },
+      { "platform": "Twitter", "url": "https://x.com/rahul_ojha_07", "icon": "fab fa-x-twitter" },
+      { "platform": "Medium", "url": "https://medium.com/@rahul-ojha-07", "icon": "fab fa-medium" },
+      { "platform": "Stack Overflow", "url": "https://stackoverflow.com/users/8400785/rahul-ojha-07", "icon": "fab fa-stack-overflow" },
+      { "platform": "Facebook", "url": "https://www.facebook.com/rahul.ojha.07", "icon": "fab fa-facebook" },
+      { "platform": "Instagram", "url": "https://www.instagram.com/rahul_ojha_07/", "icon": "fab fa-instagram" }
+    ]
+  },
+  "about": {
+    "headline": "Building reliable distributed systems",
+    "paragraphs": [
+      "Over the past six years, I’ve built backend services for e-commerce and finance. At Morgan Stanley, I use Java, Spring Boot, and Apache Kafka to process millions of financial events each day.",
+      "I’m especially interested in what happens under heavy load. I tune database queries, design caching strategies, and deploy services on Kubernetes without interrupting transactions."
+    ],
+    "metrics": [
+      { "label": "Years Experience", "value": "6+", "description": "Enterprise software engineering" },
+      { "label": "Microservices Deployed", "value": "20+", "description": "Production enterprise services" },
+      { "label": "Latency Reduction", "value": "90%", "description": "Optimized query & service execution" },
+      { "label": "Service Availability", "value": "99.99%", "description": "Fault-tolerant architecture" }
+    ]
+  },
+  "skills": {
+    "categories": [
+      {
+        "id": "languages",
+        "name": "Languages",
+        "icon": "fas fa-code",
+        "items": ["Java", "Python", "SQL", "JavaScript", "HTML5", "CSS3 / SCSS"]
+      },
+      {
+        "id": "backend",
+        "name": "Backend & Architecture",
+        "icon": "fas fa-server",
+        "items": ["Spring", "Spring Boot", "REST APIs", "Microservices", "JUnit 5", "Mockito", "Apache Kafka", "Elasticsearch", "Distributed Systems"]
+      },
+      {
+        "id": "cloud",
+        "name": "Cloud, DevOps & Containers",
+        "icon": "fas fa-cloud",
+        "items": ["Docker", "Kubernetes", "Minikube", "Podman", "Jenkins", "Bamboo", "Git", "Maven", "Linux", "AWS"]
+      },
+      {
+        "id": "databases",
+        "name": "Databases & Storage",
+        "icon": "fas fa-database",
+        "items": ["MySQL", "PostgreSQL", "Redis", "Couchbase", "Oracle PL/SQL", "MySQL Workbench", "Oracle SQL Developer"]
+      },
+      {
+        "id": "tools",
+        "name": "Tools & Quality",
+        "icon": "fas fa-tools",
+        "items": ["IntelliJ IDEA", "VS Code", "Eclipse IDE", "Postman", "Swagger UI", "SonarQube", "SonarLint", "GitHub Copilot"]
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "company": "Morgan Stanley",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/3/34/Morgan_Stanley_Logo_1.svg",
+      "role": "Senior Software Engineer",
+      "location": "Bengaluru, India",
+      "startDate": "January 2024",
+      "endDate": "Present",
+      "date": "January 2024 - Present",
+      "badge": "Current Role",
+      "shortDescription": "Architecting mission-critical financial backend services and low-latency event-driven microservices for enterprise trading platforms and distributed wealth management ecosystems.",
+      "description": "Architecting and scaling mission-critical distributed systems and financial microservices at Morgan Stanley. Spearheading the design of high-throughput transactional pipelines, distributed caching mechanisms, and resilient cloud-native architectures complying with global financial regulations and zero-downtime availability.",
+      "achievements": [
+        "Engineered ultra-low-latency event streaming pipelines using Apache Kafka and Spring Boot, processing millions of financial events daily with sub-second delivery guarantees.",
+        "Architected resilient distributed microservices deployed on enterprise Kubernetes clusters, achieving 99.999% availability for mission-critical banking transactions.",
+        "Designed distributed caching layers with Redis and Hazelcast, reducing database query load by 65% and slashing peak API response times by 120ms.",
+        "Implemented strict zero-trust security protocols, mTLS communication, and automated data encryption to comply with global financial regulatory standards.",
+        "Spearheaded performance tuning and JVM heap optimization initiatives across core transaction microservices, eliminating GC pauses and boosting throughput by 40%.",
+        "Mentored cross-functional development squads on distributed transaction management, domain-driven design (DDD), and test-driven development (TDD)."
+      ],
+      "skills": [
+        "Java", "Spring Boot", "Apache Kafka", "Microservices", "Kubernetes", "Docker", "Redis", "PostgreSQL", "Distributed Systems", "AWS", "JUnit 5"
+      ]
+    },
+    {
+      "company": "Rakuten India",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Rakuten_Global_Brand_Logo.svg",
+      "role": "Senior Software Engineer",
+      "location": "Bengaluru, India",
+      "startDate": "August 2022",
+      "endDate": "December 2023",
+      "date": "August 2022 - December 2023",
+      "badge": "E-Commerce & Cloud",
+      "shortDescription": "Developed scalable enterprise backend services and distributed event streaming pipelines using Java and Spring Boot across multi-pod Kubernetes clusters.",
+      "description": "As a Senior Software Engineer, developed scalable backend solutions using Java and Spring Boot. Collaborated with cross-functional teams to enhance system architecture and optimize performance across distributed cloud environments.",
+      "achievements": [
+        "Actively participated in Agile development methodologies, contributing to sprint planning, backlog grooming, and daily stand-ups.",
+        "Collaborated with cross-functional teams to effectively gather and analyze requirements, designing and implementing scalable, high-performance solutions.",
+        "Conducted thorough code reviews and architectural discussions to enforce best practices, security standards, and high test coverage.",
+        "Implemented, tested, and maintained robust codebases for multiple Spring Boot-based enterprise microservices.",
+        "Engineered asynchronous messaging pipelines between microservices using Apache Kafka to ensure reliable and decoupled data exchange.",
+        "Implemented scalable schedulers leveraging parallel processing to communicate with external systems across multiple Kubernetes pods concurrently.",
+        "Built resilient error-handling and automated retry schedulers to withstand downstream API failures and preserve data integrity."
+      ],
+      "skills": [
+        "Java", "Spring Boot", "Microservices", "Apache Kafka", "Couchbase", "MySQL", "Docker", "Kubernetes", "Git", "Jenkins"
+      ]
+    },
+    {
+      "company": "Tata Consultancy Services",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9b/TATA_Consultancy_Services_Logo.svg",
+      "role": "Software Engineer",
+      "location": "Kolkata, India",
+      "startDate": "September 2018",
+      "endDate": "August 2022",
+      "date": "September 2018 - August 2022",
+      "badge": "Enterprise Services",
+      "shortDescription": "Engineered enterprise retail POS applications utilizing Java and Spring, optimizing database queries to slash transaction times by 90%.",
+      "description": "Engineered enterprise retail POS applications utilizing Java, Spring, and relational database systems. Focused on eliminating bottlenecks, optimizing query latency, and improving transaction reliability.",
+      "achievements": [
+        "Developed and implemented a locking mechanism for POS work orders to prevent data concurrency conflicts and ensure transactional integrity.",
+        "Designed and rolled out POS enhancements allowing users to place multi-item customized transactions in one pass, significantly improving checkout efficiency.",
+        "Optimized database queries and backend algorithms, slashing transaction processing times by 90% (from over 1 hour to under 5 seconds).",
+        "Investigated complex production issues to pinpoint root causes and formulated permanent corrective action plans.",
+        "Mentored junior engineers on clean code practices, Spring fundamentals, and test automation."
+      ],
+      "skills": [
+        "Java", "J2EE", "Spring", "Oracle PL/SQL", "PostgreSQL", "Servlets", "Jasper Reports", "Git", "Bamboo"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "openai-demo",
+      "title": "OpenAI API Java Demo",
+      "category": "Backend / AI",
+      "description": "Production-ready Java application demonstrating effective integration with the OpenAI API for NLP tasks, structured completions, and conversational agent workflows.",
+      "skills": ["Java", "Spring Boot", "OpenAI API", "ChatGPT", "REST Client"],
+      "image": "https://opengraph.githubassets.com/22ff888d01eb61a25b7fc160eb3087f778ebdb7f29dfb6fcc74190b36a710c50/rahul-ojha-07/openai-demo",
+      "github": "https://github.com/rahul-ojha-07/openai-demo",
+      "featured": true
+    },
+    {
+      "id": "excel-to-json",
+      "title": "Excel To JSON Converter",
+      "category": "Data Transformation",
+      "description": "High-efficiency web tool that ingests single- and multi-sheet Microsoft Excel spreadsheets and converts them into normalized JSON schemas for downstream ingestion.",
+      "skills": ["Java", "Apache POI", "GSON", "Servlets", "JSON Schema"],
+      "image": "https://opengraph.githubassets.com/22ff888d01eb61a25b7fc160eb3087f778ebdb7f29dfb6fcc74190b36a710c50/rahul-ojha-07/excel-to-json",
+      "github": "https://github.com/rahul-ojha-07/excel-to-json",
+      "featured": false
+    },
+    {
+      "id": "weather-bot-telegram",
+      "title": "Telegram Weather Bot",
+      "category": "Automation & Bots",
+      "description": "Interactive Telegram bot delivering real-time weather alerts, location-based forecasts, and severe condition warnings via OpenWeatherMap API.",
+      "skills": ["Java", "Spring Boot", "Telegram Bot API", "OpenWeatherMap API"],
+      "image": "https://opengraph.githubassets.com/22ff888d01eb61a25b7fc160eb3087f778ebdb7f29dfb6fcc74190b36a710c50/rahul-ojha-07/weather-bot-telegram",
+      "github": "https://github.com/rahul-ojha-07/weather-bot-telegram",
+      "featured": true
+    },
+    {
+      "id": "springboot-kafka-k8s",
+      "title": "Spring Boot Kafka on Kubernetes",
+      "category": "Cloud & DevOps",
+      "description": "Comprehensive reference architecture for deploying clustered Apache Kafka and resilient Spring Boot microservices on Kubernetes with auto-scaling and monitoring.",
+      "skills": ["Java", "Spring Boot", "Apache Kafka", "Kubernetes", "Docker"],
+      "image": "https://opengraph.githubassets.com/22ff888d01eb61a25b7fc160eb3087f778ebdb7f29dfb6fcc74190b36a710c50/rahul-ojha-07/springboot-kafka-k8s",
+      "github": "https://github.com/rahul-ojha-07/springboot-kafka-k8s",
+      "featured": true
+    },
+    {
+      "id": "weather-app-nodejs",
+      "title": "Weather Analytics App",
+      "category": "Web Application",
+      "description": "Full-stack weather exploration application built with Node.js and Express, designed for responsive querying of global atmospheric data.",
+      "skills": ["Node.js", "Express.js", "OpenWeather API", "REST"],
+      "image": "https://opengraph.githubassets.com/22ff888d01eb61a25b7fc160eb3087f778ebdb7f29dfb6fcc74190b36a710c50/rahul-ojha-07/Weather-App-NodeJs",
+      "github": "https://github.com/rahul-ojha-07/Weather-App-NodeJs",
+      "featured": false
+    },
+    {
+      "id": "flappy-bird-java",
+      "title": "Flappy Bird Swing Engine",
+      "category": "Game Engineering",
+      "description": "Custom game loop and 2D physics engine written from scratch in Java Swing demonstrating collision detection, double-buffering, and event handling.",
+      "skills": ["Java", "Swing GUI", "Game Loop", "Maven"],
+      "image": "https://opengraph.githubassets.com/22ff888d01eb61a25b7fc160eb3087f778ebdb7f29dfb6fcc74190b36a710c50/rahul-ojha-07/flappy-bird",
+      "github": "https://github.com/rahul-ojha-07/flappy-bird",
+      "featured": false
+    }
+  ],
+  "education": [
+    {
+      "school": "Netaji Subhash Engineering College",
+      "degree": "Bachelor of Technology (B.Tech)",
+      "field": "Information Technology",
+      "location": "Kolkata, India",
+      "duration": "August 2016 - August 2020",
+      "details": "Graduated with coursework in Data Structures, Algorithms, Distributed Computing, Database Systems, and Object-Oriented Software Design."
+    },
+    {
+      "school": "Burnpur Boys' High School",
+      "degree": "Higher Secondary (10+2)",
+      "field": "Science (Physics, Chemistry, Mathematics)",
+      "location": "Burnpur, Asansol, India",
+      "duration": "January 2013 - March 2015",
+      "details": "Strong analytical foundation with honors in Mathematics and Computer Science."
+    }
+  ],
+  "articles": [
+    {
+      "id": "kafka-spring-boot-architecture",
+      "title": "Architecting Resilient Event-Driven Microservices with Kafka & Spring Boot",
+      "summary": "Best practices for building non-blocking Kafka consumers, implementing dead-letter topics (DLT), idempotency keys, and handling transient downstream failures gracefully.",
+      "tags": ["Spring Boot", "Kafka", "Microservices", "Architecture"],
+      "readTime": "6 min read",
+      "publishedDate": "2026-05-18",
+      "lastUpdated": "2026-08-24T14:30:00+05:30",
+      "link": "https://medium.com/@rahul-ojha-07"
+    },
+    {
+      "id": "kubernetes-resilient-schedulers",
+      "title": "Building Distributed Parallel Schedulers Across Kubernetes Pods",
+      "summary": "How to scale background cron jobs and distributed schedulers safely without split-brain anomalies using distributed locking and partition allocation.",
+      "tags": ["Kubernetes", "Distributed Systems", "Java", "DevOps"],
+      "readTime": "8 min read",
+      "publishedDate": "2026-04-12",
+      "lastUpdated": "2026-07-15T11:00:00+05:30",
+      "link": "https://medium.com/@rahul-ojha-07"
+    },
+    {
+      "id": "database-query-optimization",
+      "title": "Optimizing Enterprise Database Latency: Slashing Runtimes from 60min to 5s",
+      "summary": "A practical walkthrough of query execution plan profiling, composite indexing, lock contention mitigation, and connection pool tuning in production databases.",
+      "tags": ["Databases", "SQL", "Performance", "Optimization"],
+      "readTime": "5 min read",
+      "publishedDate": "2026-03-02",
+      "lastUpdated": "2026-06-20T09:15:00+05:30",
+      "link": "https://medium.com/@rahul-ojha-07"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is your primary engineering tech stack?",
+      "answer": "My core expertise lies in Java and the Spring Boot ecosystem for high-throughput backend services, combined with Apache Kafka for asynchronous messaging, SQL/NoSQL databases (MySQL, Couchbase, PostgreSQL), and container orchestration with Docker and Kubernetes."
+    },
+    {
+      "question": "Are you open to remote or hybrid opportunities?",
+      "answer": "Yes! I am open to discussing high-impact backend engineering, distributed systems, and technical lead roles either remotely, in Bengaluru, or globally."
+    },
+    {
+      "question": "How do you ensure zero-downtime and resilience in microservices?",
+      "answer": "I employ decoupled event-driven architectures via Kafka, automated circuit breakers with Resilience4j, configurable exponential-backoff retry queues, health check probes in Kubernetes, and distributed locking to eliminate single points of failure."
+    },
+    {
+      "question": "Can you handle front-end or full-stack tasks?",
+      "answer": "While my primary focus is enterprise backend systems and distributed clouds, I build responsive, accessible web interfaces using Vue.js, JavaScript, and modern HTML/CSS whenever full-stack execution is required."
+    },
+    {
+      "question": "What is the best way to contact you for collaborations or hiring?",
+      "answer": "You can reach out through the Contact form on this site, connect with me on LinkedIn (linkedin.com/in/rahulojha07), or check out my repositories on GitHub (github.com/rahul-ojha-07)."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Resilient Kafka Consumer with Dead-Letter Topic (Spring Boot)",
+      "language": "java",
+      "code": "@Component\n@Slf4j\npublic class OrderEventConsumer {\n\n    @RetryableTopic(\n        attempts = \"4\",\n        backoff = @Backoff(delay = 1000, multiplier = 2.0),\n        dltTopicSuffix = \"-dlt\",\n        autoCreateTopics = \"true\"\n    )\n    @KafkaListener(topics = \"orders.events\", groupId = \"order-processing-group\")\n    public void processOrder(OrderPayload payload, Acknowledgment ack) {\n        log.info(\"Processing order event: {}\", payload.orderId());\n        orderService.fulfillOrder(payload);\n        ack.acknowledge();\n    }\n\n    @DltHandler\n    public void handleDeadLetter(OrderPayload payload, @Header(KafkaHeaders.EXCEPTION_MESSAGE) String err) {\n        log.error(\"Routing failed order {} to DLT due to: {}\", payload.orderId(), err);\n        alertService.notifyEngineering(payload, err);\n    }\n}"
+    }
+  ]
+}

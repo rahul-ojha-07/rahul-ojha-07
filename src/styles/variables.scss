@@ -1,12 +1,142 @@
-/* variables.scss */
 :root {
-  --primary-color: #0984e3;
-  --background-color: #ffffff;
-  --grey-text-color: #b2bec3;
-  --text-color: #2d3436;
-  --hover-color: #00a8ff;
-  --footer-background-color: #f1f1f1;
-  --home-background-color: rgba(255, 255, 255, 0.9);
-  --button-text-color: #ffffff;
-  --box-shadow-color: rgba(0, 0, 0, 0.1)
+  color-scheme: light;
+  accent-color: var(--color-accent);
+  --bg-primary: #fff;
+  --bg-secondary: #fafaff;
+  --bg-card: #fff;
+  --bg-glass: rgb(255 255 255 / 95%);
+  --bg-alt: #f6f6ff;
+  --bg-overlay: rgb(23 22 49 / 55%);
+
+  --text-primary: #1a1a35;
+  --text-secondary: #50536b;
+  --text-muted: #666981;
+  --text-inverse: #fff;
+
+  --color-primary: #5e52e8;
+  --color-primary-hover: #473bbd;
+  --color-primary-light: #eeecff;
+  --color-primary-glow: rgb(72 61 173 / 10%);
+  --color-accent: var(--color-primary);
+  --color-secondary: var(--text-primary);
+  --color-success: #107654;
+  --color-success-bg: #edfbf5;
+  --color-error: #bf283b;
+  --color-error-bg: #fff3f5;
+  --color-warning: #965206;
+
+  --border-subtle: #e4e4ef;
+  --border-hover: var(--color-primary);
+  --ring-color: var(--border-subtle);
+  --border-focus: var(--color-primary);
+
+  --shadow-sm: 0 2px 4px var(--color-primary-glow);
+  --shadow-md: 0 4px 10px var(--color-primary-glow);
+  --shadow-lg: 0 8px 20px var(--color-primary-glow);
+  --shadow-xl: 0 14px 32px var(--color-primary-glow);
+  --shadow-glow: 0 0 20px var(--color-primary-glow);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans: 'Plus Jakarta Sans Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit Variable', var(--font-sans);
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, Monaco, monospace;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-primary: #151525;
+    --bg-secondary: #1b1b30;
+    --bg-card: #202037;
+    --bg-glass: rgb(21 21 37 / 95%);
+    --bg-alt: #1d1c33;
+    --bg-overlay: rgb(10 10 22 / 85%);
+
+    --text-primary: #f6f5ff;
+    --text-secondary: #cecee2;
+    --text-muted: #acaecb;
+    --text-inverse: var(--bg-primary);
+
+    --color-primary: #ada6ff;
+    --color-primary-hover: #ccc7ff;
+    --color-primary-light: #343059;
+    --color-primary-glow: rgb(8 7 25 / 25%);
+    --color-success: #70dfb5;
+    --color-success-bg: #173934;
+    --color-error: #ff94a2;
+    --color-error-bg: #422636;
+    --color-warning: #ffd391;
+    --border-subtle: #383854;
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #1a1a35 !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+
+  header,
+  .navbar,
+  .scroll-progress-bar,
+  .scroll-top-btn,
+  .floating-contact-btn,
+  .cookie-banner,
+  .search-modal-backdrop,
+  .confirm-modal-backdrop,
+  .cta-button,
+  .contact-form,
+  .name-selector,
+  .hamburger-menu,
+  .faq-section,
+  .skip-to-content,
+  .password-demo {
+    display: none !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    margin: 1rem 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  h1, h2, h3, h4 {
+    color: #1a1a35 !important;
+    page-break-after: avoid;
+  }
+
+  a {
+    color: #1a1a35 !important;
+    text-decoration: underline !important;
+  }
+
+  .skills-list li,
+  .skill-badge {
+    border: 1px solid #1a1a35 !important;
+    color: #1a1a35 !important;
+    background: transparent !important;
+    padding: 2px 6px !important;
+  }
+
+  .project-item,
+  .experience-item {
+    page-break-inside: avoid;
+    border-bottom: 1px solid #1a1a35 !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 1rem !important;
+    box-shadow: none !important;
+  }
 }

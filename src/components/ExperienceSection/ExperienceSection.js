@@ -1,45 +1,131 @@
 export default {
-    data() {
-        return {
-            experiences: [
-                {
-                    company: "Rakuten India",
-                    location: "Bengaluru",
-                    date: "August 2022 - Present",
-                    description: "As a Senior Software Engineer, I develop scalable backend solutions using Java and Spring Boot. I collaborate with cross-functional teams to enhance system architecture and optimize performance.",
-                    achievements: [
-                        "actively participated in Agile development methodologies, contributing to sprint planning and daily stand‐ups.",
-                        "Collaborated with cross‐functional teams to effectively gather and analyze requirements for the project. Designed and implemented scalable and high‐performance solutions that aligned with project goals.",
-                        "Conducted code reviews to ensure code quality and best practices were followed.",
-                        "Implemented, tested and maintained code for multiple Spring Boot based microservices.",
-                        "Implemented asynchronous communication between microservices using Kafka to ensure efficient and scalable data exchange.",
-                        "Implemented scalable schedulers to efficiently manage communication with external systems. Leveraged parallel processing capabilities to optimize performance and throughput, processing records in multiple pods simultaneously for enhanced efficiency.",
-                        "Implemented robust error handling mechanisms to address API failures, ensuring data integrity and system resilience. Developed a configurable scheduler to automatically retry failed requests, optimizing system efficiency and reducing manual intervention.",
-                        "Developed, deployed, and supported several Spring Boot microservices",
-                    ],
-                    skills: [
-                        "Java", "Spring Boot", "Microservices", "Kafka", "Couchbase", "MySQL", "Docker", "Kubernetes", "Git", "Jenkins"
-                    ]
-                },
-                {
-                    company: "Tata Consultancy Services",
-                    location: "Kolkata",
-                    date: "September 2020 - August 2022",
-                    description: "Developed enterprise applications using Java and Spring technologies. Involved in the complete software development lifecycle and focused on optimizing database queries for performance.",
-                    achievements: [
-                        "Developed and implemented a locking mechanism for POS work orders to prevent data conflicts and ensure data integrity.Implemented a manager override feature to address exceptions and maintain operational efficiency.",
-                        "Investigated issues and defects to determine the root cause and formulate corrective action recommendations.",
-                        "Designed and implemented a POS system enhancement that allowed users to place orders with multiple customized items within a single transaction, significantly improving efficiency and reducing manual effort.",
-                        "Optimized application performance by identifying and eliminating bottlenecks in the code and database queries, resulting in a90% reduction in load times from over an hour to under 5 seconds.",
-                        "Mentored junior developers, providing guidance, support, and knowledge transfer to foster their professional growth and contributions to the team.",
-                    ],
-                    skills: [
-                        "Java", "J2EE", "Spring", "Oracle PL/SQL",
-                        "PostgreSQL", "Servlets", "Jasper Reports", "Git", "Bamboo"
-                    ]
-                }
-                // Add more experiences as needed
-            ]
-        };
-    }
-}
+  name: "ExperienceSection",
+  props: {
+    experiences: {
+      type: Array,
+      default: () => [],
+    },
+  },
+  data() {
+    return {
+      expandedIndexes: [],
+      logoErrors: {},
+      animatingCards: {},
+    };
+  },
+  methods: {
+    async toggleDetails(index) {
+      if (this.animatingCards[index]) return;
+
+      const cardEl = document.getElementById(`experience-card-${index}`);
+      if (!cardEl) {
+        this._toggleState(index);
+        return;
+      }
+
+      const logoBoxEl = cardEl.querySelector(".logo-box");
+      const contentEl = cardEl.querySelector(".content-column");
+
+      if (!logoBoxEl || !contentEl) {
+        this._toggleState(index);
+        return;
+      }
+
+      // Mark card as animating
+      this.animatingCards = { ...this.animatingCards, [index]: true };
+
+      // 1. FIRST: Capture bounding boxes before state mutation
+      const firstLogo = logoBoxEl.getBoundingClientRect();
+      const firstContent = contentEl.getBoundingClientRect();
+
+      // 2. Toggle reactive state
+      this._toggleState(index);
+
+      // 3. LAST: Wait for Vue to apply DOM layout in the new state
+      await this.$nextTick();
+
+      const lastLogo = logoBoxEl.getBoundingClientRect();
+      const lastContent = contentEl.getBoundingClientRect();
+
+      // 4. INVERT: Calculate exact pixel position & scale deltas
+      const dxLogo = firstLogo.left - lastLogo.left;
+      const dyLogo = firstLogo.top - lastLogo.top;
+      const scaleLogoX = lastLogo.width > 0 ? firstLogo.width / lastLogo.width : 1;
+      const scaleLogoY = lastLogo.height > 0 ? firstLogo.height / lastLogo.height : 1;
+
+      const dxContent = firstContent.left - lastContent.left;
+      const dyContent = firstContent.top - lastContent.top;
+
+      // Apply initial inverted transforms synchronously with no transition
+      logoBoxEl.style.transition = "none";
+      logoBoxEl.style.transformOrigin = "top left";
+      logoBoxEl.style.transform = `translate(${dxLogo}px, ${dyLogo}px) scale(${scaleLogoX}, ${scaleLogoY})`;
+
+      contentEl.style.transition = "none";
+      contentEl.style.transformOrigin = "top left";
+      contentEl.style.transform = `translate(${dxContent}px, ${dyContent}px)`;
+
+      // Force browser reflow to commit inverted positions
+      void logoBoxEl.offsetHeight;
+      void contentEl.offsetHeight;
+
+      // 5. PLAY: Animate smoothly to natural layout position
+      requestAnimationFrame(() => {
+        const transitionStyle = "transform 0.52s cubic-bezier(0.16, 1, 0.3, 1)";
+
+        logoBoxEl.style.transition = transitionStyle;
+        logoBoxEl.style.transform = "translate(0, 0) scale(1, 1)";
+
+        contentEl.style.transition = transitionStyle;
+        contentEl.style.transform = "translate(0, 0)";
+
+        // Clean up inline styles once transition completes
+        setTimeout(() => {
+          logoBoxEl.style.transition = "";
+          logoBoxEl.style.transform = "";
+          logoBoxEl.style.transformOrigin = "";
+
+          contentEl.style.transition = "";
+          contentEl.style.transform = "";
+          contentEl.style.transformOrigin = "";
+
+          const updatedAnimating = { ...this.animatingCards };
+          delete updatedAnimating[index];
+          this.animatingCards = updatedAnimating;
+        }, 550);
+      });
+    },
+
+    _toggleState(index) {
+      const pos = this.expandedIndexes.indexOf(index);
+      if (pos > -1) {
+        this.expandedIndexes.splice(pos, 1);
+      } else {
+        this.expandedIndexes.push(index);
+      }
+    },
+
+    isExpanded(index) {
+      return this.expandedIndexes.includes(index);
+    },
+
+    formatDuration(job) {
+      if (job.startDate && job.endDate) {
+        return `${job.startDate} - ${job.endDate}`;
+      }
+      return job.date || "";
+    },
+
+    onLogoError(index) {
+      this.logoErrors = {
+        ...this.logoErrors,
+        [index]: true,
+      };
+    },
+
+    isCurrentJob(job) {
+      const end = (job.endDate || job.date || "").toLowerCase();
+      return end.includes("present");
+    },
+  },
+};

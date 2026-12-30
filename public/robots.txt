@@ -1,0 +1,6 @@
+# Robots.txt for https://rahulojha.in
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://rahulojha.in/sitemap.xml

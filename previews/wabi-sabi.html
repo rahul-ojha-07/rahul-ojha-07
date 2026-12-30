@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahul Ojha — Senior Software Engineer</title>
+<style>
+:root {
+  --paper:#f6f3ea; --ink:#262b29; --soft:#565a53; --line:#c7c4b7;
+  --seal:#b23d29; --sun:#c04b32; --wash:#536562; --sky:#aebdb7;
+  --serif:"Iowan Old Style",Baskerville,Georgia,serif;
+  font: 16px/1.6 "Helvetica Neue",Arial,sans-serif;
+  background:var(--paper); color:var(--ink); scroll-behavior:smooth;
+}
+:root[data-mode="dark"] {
+  color-scheme:dark;
+  --paper:#202428; --ink:#ebd6af; --soft:#c2b8a6; --line:#515553;
+  --seal:#71cefa; --sun:#50caff; --wash:#a9bbc1; --sky:#7e939d;
+}
+* {box-sizing:border-box}
+body {margin:0}
+body:after {content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.14;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+[data-mode=dark] body:after {mix-blend-mode:screen;opacity:.065}
+a,button {color:inherit;text-decoration:none;transition:color .2s}
+button,summary {cursor:pointer}
+button {border:0;background:none;padding:0;font:inherit}
+a:hover,button:hover,summary:hover {color:var(--seal)}
+:focus-visible {outline:2px solid var(--seal);outline-offset:5px}
+main,header,footer {width:min(86%,1220px);margin:auto}
+header,nav,.brand,.links,.actions,.foot,footer,.row,summary {display:flex;align-items:center}
+header,footer,.foot,.row,summary {justify-content:space-between}
+header {padding:34px 0;gap:32px}
+.brand {gap:13px;font:22px var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.stamp {display:grid;place-items:center;width:36px;height:38px;transform:rotate(-4deg);color:var(--paper);background:var(--seal);border-radius:15% 9% 18% 7%;font:21px/1 var(--serif);letter-spacing:-.16em;padding-right:4px;box-shadow:inset 0 0 0 2px var(--seal), inset 0 0 0 3px var(--paper)}
+nav {margin-left:auto;gap:clamp(20px,3.2vw,50px);font-size:14px}
+#mode {display:grid;place-items:center;width:42px;height:42px}
+#mode svg {width:21px}
+#mode[aria-pressed=false] .day,#mode[aria-pressed=true] .night,#menu {display:none}
+.hero {min-height:clamp(530px,68svh,770px);position:relative;display:flex;align-items:center}
+.copy {position:relative;z-index:1;width:53%;padding:55px 0 78px 3%}
+.eyebrow,.index,.location,.date {font:11px/1.6 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--soft)}
+.eyebrow {display:flex;align-items:center;gap:13px}
+.eyebrow:before {content:"";width:34px;height:1px;background:var(--seal)}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:var(--serif);font-weight:400}
+h1 {font-size:clamp(66px,8.1vw,120px);line-height:1.12;letter-spacing:-.065em;margin:24px 0 25px -.045em}
+h1 span {color:var(--seal)}
+.copy p {max-width:425px;width:88%;font:clamp(20px,1.65vw,25px)/1.53 var(--serif);color:var(--soft)}
+.actions {margin-top:43px;gap:32px;font-size:14px}
+.actions a {border-bottom:1px solid var(--line);padding-bottom:5px}
+.actions a:first-child {border-color:var(--seal)}
+.actions b,.row>b {color:var(--seal);margin-left:11px;font-size:17px;font-weight:400}
+.landscape {position:absolute;width:62%;right:-6%;top:49%;transform:translateY(-50%);overflow:visible}
+.foot {padding:24px 0 30px;border-top:1px solid var(--line);gap:16px}
+.location {display:flex;align-items:center;gap:12px}
+.location:before {content:"";width:7px;height:7px;border-radius:48% 55% 47% 43%;background:var(--seal)}
+.links {gap:24px;font-size:13px}
+.section {display:grid;grid-template-columns:30% 1fr;gap:5%;padding:98px 3%;border-bottom:1px solid var(--line)}
+.index {color:var(--seal)}
+h2 {font-size:clamp(36px,4vw,62px);line-height:1.15;letter-spacing:-.05em;margin-top:10px}
+h3,summary,.mail {font:clamp(21px,2vw,30px)/1.3 var(--serif);letter-spacing:-.025em}
+.body {padding-top:10px;min-width:0}
+.body p {margin-top:12px;color:var(--soft);max-width:65ch}
+.body .intro {font:clamp(24px,2.2vw,34px)/1.45 var(--serif);color:var(--ink);margin:0 0 24px}
+.row,details {padding:24px 0;gap:28px;border-bottom:1px solid var(--line)}
+.row:first-child,details:first-child {padding-top:0}
+.row:last-child,details:last-child {border:0;padding-bottom:0}
+.date {flex-shrink:0;letter-spacing:.06em}
+summary {list-style:none;gap:1em;font-size:22px}
+summary::-webkit-details-marker {display:none}
+summary:after {content:"+";color:var(--seal)}
+details[open] summary:after {content:"−"}
+.mail {display:inline-block;border-bottom:1px solid var(--seal);margin:16px 0}
+footer {font-size:13px;padding:32px 0 50px}
+@media(max-width:850px) {
+ header {padding:22px 0;position:relative;z-index:2;gap:12px}
+ #mode {margin-left:auto}
+ #menu {display:block;font-size:14px;padding:10px 0 10px 6px}
+ nav {display:none;position:absolute;top:100%;left:0;right:0;flex-wrap:wrap;padding:18px 0;background:var(--paper);border-block:1px solid var(--line)}
+ nav.open {display:flex}
+ .hero {display:block;min-height:auto}
+ .copy {width:100%;padding:58px 0 0}
+ .copy p {width:100%}
+ h1 {font-size:min(16.4vw,96px);margin:18px 0}
+ .actions {margin-top:26px}
+ .landscape {position:relative;display:block;width:100%;max-width:560px;right:auto;top:auto;transform:none;margin:0 auto}
+ .foot {align-items:flex-start;flex-direction:column}
+ .section {padding:60px 0;display:block}
+ .body {margin-top:26px}
+ .links {gap:15px;flex-wrap:wrap}
+ .row {gap:12px}
+ .date {white-space:normal;flex-shrink:1;text-align:right}
+ .eyebrow,.location,.date {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><span class="stamp" aria-hidden="true">RO</span>Rahul Ojha</a>
+  <nav id="nav"><a href="#about">About</a><a href="#experience">Experience</a><a href="#articles">Writing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <button id="mode" aria-label="Dark mode" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="night" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g></svg>
+  </button>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+  <section class="hero" aria-label="Introduction">
+    <div class="copy">
+      <div class="eyebrow">Senior Software Engineer</div>
+      <h1>Rahul Ojha<span>.</span></h1>
+      <p>I build distributed systems for financial markets at Morgan Stanley in Bengaluru.</p>
+      <div class="actions"><a href="#experience">View experience <b>↓</b></a><a href="https://nextcloud-zo0ww4sokwgo80w80sg80k8c.rahulojha.in/s/WqGze96QCeTFHZp">Résumé <b>↗</b></a></div>
+    </div>
+    <svg class="landscape" viewBox="0 0 720 560" aria-hidden="true">
+      <defs>
+        <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".04 .1" numOctaves="4" result="fibers"/>
+          <feDisplacementMap in="SourceGraphic" in2="fibers" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="edge" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" result="grain"/>
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="4"/>
+        </filter>
+      </defs>
+      <circle filter="url(#edge)" fill="var(--sun)" cx="438" cy="162" r="65"/>
+      <g id="ridges" filter="url(#brush)"></g>
+      <g id="forest" fill="var(--ink)" filter="url(#edge)"></g>
+      <g id="water" stroke="var(--wash)" stroke-linecap="round" filter="url(#edge)"></g>
+      <g fill="var(--ink)">
+        <path d="M232 428q29 4 66-1l-12 7h-42zM263 430l1-14q3-6 7 0l3 14zM261 415l7-6 7 6z"/>
+        <path d="M268 418l-22 21" stroke="var(--ink)" stroke-width="1.1"/>
+        <path d="M188 218q8-8 15-1 5-12 16-11-9 2-15 15-8-8-16-3m40-33q6-3 11 1 5-9 14-7-8 1-13 10-6-5-12-4m-61 17q5-4 10-1 1-7 9-8-6 3-8 10-6-4-11-2"/>
+      </g>
+    </svg>
+  </section>
+  <div class="foot"><span class="location">Bengaluru, India</span><div class="links"><a href="https://github.com/rahul-ojha-07">GitHub ↗</a><a href="https://www.linkedin.com/in/rahulojha07">LinkedIn ↗</a><a href="https://medium.com/@rahul-ojha-07">Medium ↗</a></div></div>
+  <section class="section" id="about"><div><span class="index">01</span><h2>About</h2></div>
+    <div class="body"><p class="intro">I’ve spent over six years building backend services. Today I work on trading platforms and wealth management tools.</p><p>My work spans Java, Spring Boot and Kafka. I focus on making services resilient, reducing database latency and deploying changes without downtime.</p></div>
+  </section>
+  <section class="section" id="experience"><div><span class="index">02</span><h2>Experience</h2></div>
+    <div class="body">
+      <div class="row"><div><h3>Morgan Stanley</h3><p>Senior Software Engineer</p></div><span class="date">January 2024 - Present</span></div>
+      <div class="row"><div><h3>Rakuten India</h3><p>Senior Software Engineer</p></div><span class="date">August 2022 - December 2023</span></div>
+      <div class="row"><div><h3>Tata Consultancy Services</h3><p>Software Engineer</p></div><span class="date">September 2018 - August 2022</span></div>
+    </div>
+  </section>
+  <section class="section" id="articles"><div><span class="index">03</span><h2>Writing</h2></div>
+    <div class="body">
+      <a class="row" href="https://medium.com/@rahul-ojha-07"><h3>Architecting Resilient Event-Driven Microservices with Kafka &amp; Spring Boot</h3><b>↗</b></a>
+      <a class="row" href="https://medium.com/@rahul-ojha-07"><h3>Building Distributed Parallel Schedulers Across Kubernetes Pods</h3><b>↗</b></a>
+      <a class="row" href="https://medium.com/@rahul-ojha-07"><h3>Optimizing Enterprise Database Latency: Slashing Runtimes from 60min to 5s</h3><b>↗</b></a>
+    </div>
+  </section>
+  <section class="section" id="education"><div><span class="index">04</span><h2>Education</h2></div>
+    <div class="body">
+      <div class="row"><div><h3>Netaji Subhash Engineering College</h3><p>Bachelor of Technology (B.Tech) · Information Technology</p></div></div>
+      <div class="row"><div><h3>Burnpur Boys&#x27; High School</h3><p>Higher Secondary (10+2) · Science (Physics, Chemistry, Mathematics)</p></div></div>
+    </div>
+  </section>
+  <section class="section" id="faq"><div><span class="index">05</span><h2>FAQ</h2></div>
+    <div class="body">
+      <details><summary>What is your primary engineering tech stack?</summary><p>My core expertise lies in Java and the Spring Boot ecosystem for high-throughput backend services, combined with Apache Kafka for asynchronous messaging, SQL/NoSQL databases (MySQL, Couchbase, PostgreSQL), and container orchestration with Docker and Kubernetes.</p></details>
+      <details><summary>Are you open to remote or hybrid opportunities?</summary><p>Yes! I am open to discussing high-impact backend engineering, distributed systems, and technical lead roles either remotely, in Bengaluru, or globally.</p></details>
+      <details><summary>How do you ensure zero-downtime and resilience in microservices?</summary><p>I employ decoupled event-driven architectures via Kafka, automated circuit breakers with Resilience4j, configurable exponential-backoff retry queues, health check probes in Kubernetes, and distributed locking to eliminate single points of failure.</p></details>
+      <details><summary>Can you handle front-end or full-stack tasks?</summary><p>While my primary focus is enterprise backend systems and distributed clouds, I build responsive, accessible web interfaces using Vue.js, JavaScript, and modern HTML/CSS whenever full-stack execution is required.</p></details>
+      <details><summary>What is the best way to contact you for collaborations or hiring?</summary><p>You can reach out by email at contact@rahulojha.in, connect with me on LinkedIn (linkedin.com/in/rahulojha07), or check out my repositories on GitHub (github.com/rahul-ojha-07).</p></details>
+    </div>
+  </section>
+  <section class="section" id="contact"><div><span class="index">06</span><h2>Contact</h2></div>
+    <div class="body"><p class="intro">Have a question about distributed systems or a role in backend engineering?</p><a class="mail" href="mailto:contact@rahulojha.in">contact@rahulojha.in ↗</a></div>
+  </section>
+</main>
+<footer><span>© Rahul Ojha</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const mode = document.querySelector('#mode')
+const menu = document.querySelector('#menu')
+const nav = document.querySelector('#nav')
+mode.onclick = () => {
+  const dark = mode.getAttribute('aria-pressed') !== 'true'
+  document.documentElement.dataset.mode = dark ? 'dark' : 'light'
+  mode.setAttribute('aria-pressed', String(dark))
+}
+menu.onclick = () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')))
+nav.onclick = () => { if (nav.classList.contains('open')) menu.click() }
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && nav.classList.contains('open')) { menu.click(); menu.focus() }
+})
+
+// Draw successive ink washes along irregular ridges, then add pine silhouettes.
+let seed = 71
+function random() {
+  seed = seed * 16807 % 2147483647
+  return seed / 2147483647
+}
+function mark(layer, path, color, opacity) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg','path')
+  el.setAttribute('d',path)
+  el.setAttribute('opacity',opacity)
+  if(color) el.setAttribute('fill',color)
+  document.getElementById(layer).appendChild(el)
+}
+function ridge(points, pigment, strength) {
+  let outline = ''
+  for(let i=1;i<points.length;i++){
+    const [x,y] = points[i-1], [u,v] = points[i]
+    let jitter=0
+    for(let j=x;j<u;j+=2) {
+      jitter = jitter*.79 + (random()-.5)*6
+      const h=y+(v-y)*(j-x)/(u-x)+jitter
+      outline+=' '+j+','+h.toFixed(1)
+    }
+  }
+  const [x,y]=points[0], [end,bottom]=points.at(-1)
+  for(let i=0;i<6;i++) {
+    const path='M'+outline+' L'+end+','+(bottom+2*i)+' Q'+(x+end)/2+','+(bottom+10*i)+' '+x+','+y+' Z'
+    mark('ridges',path,pigment,strength/5)
+  }
+}
+ridge([[36,328],[112,304],[153,282],[175,287],[269,235],[300,244],[375,186],[390,197],[421,186],[511,254],[542,248],[659,328]],'var(--paper)',5)
+ridge([[36,328],[112,304],[153,282],[175,287],[269,235],[300,244],[375,186],[390,197],[421,186],[511,254],[542,248],[659,328]],'var(--sky)',.68)
+ridge([[116,353],[193,322],[284,304],[308,288],[352,280],[404,234],[447,261],[489,239],[550,186],[570,193],[610,152],[644,200],[680,315]],'var(--wash)',.35)
+ridge([[53,372],[142,343],[208,315],[237,321],[276,305],[298,309],[335,291],[409,322],[500,367]],'var(--wash)',.42)
+ridge([[230,380],[326,353],[363,328],[392,335],[485,290],[519,245],[539,251],[578,223],[630,246],[665,309],[682,379]],'var(--wash)',.7)
+ridge([[337,411],[411,394],[440,383],[505,354],[570,347],[626,322],[674,388]],'var(--ink)',.95)
+function pine(x,y,h){
+  let path='M'+x+' '+y+'l-1 0 1 -'+h+' 1 '+h+'Z'
+  for(let i=0;i<24;i++){
+    const r=.07+.8*random(), top=y-h+r*h, w=(i%2?1:-1)*(.025+.16*r)*h*(.4+random()*.6)
+    path+='M'+x+' '+top+'l'+w+' '+(.085*h)+' '+(-w)+' '+(-.025*h)+'Z'
+  }
+  mark('forest',path,null,.55+random()*.45)
+}
+for(let i=0;i<140;i++){
+  const x=380+random()*275
+  pine(x,409-(x-380)*.22+random()*9,5+random()*(x-375)*.25)
+}
+pine(600,357,110)
+pine(574,364,81)
+for(let i=0;i<128;i++){
+  const x=90+random()*540
+  const depth=random()
+  const y=394+depth*108
+  mark('water','M'+x+' '+y+'h'+(4+random()*68),null,(1-depth)*.38)
+}
+</script>
+</body>
+</html>

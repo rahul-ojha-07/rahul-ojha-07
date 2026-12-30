@@ -1,31 +1,46 @@
 <template>
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2024 Rahul Ojha.</p>
-            <ul class="footer-links">
-                <li><a href="#home" class="smooth-link">Home</a></li>
-                <li><a href="#about" class="smooth-link">About</a></li>
-                <li><a href="#projects" class="smooth-link">Projects</a></li>
-                <li><a href="#education" class="smooth-link">Education</a></li>
-                <li><a href="#contact" class="smooth-link">Contact</a></li>
-            </ul>
-            <div class="social-links">
-                <a href="https://github.com/rahul-ojha-07" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/rahulojha07" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://x.com/rahul_ojha_07" target="_blank"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://www.facebook.com/rahul.ojha.07" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://medium.com/@rahul-ojha-07" target="_blank"><i class="fab fa-medium"></i></a>
-                <a href="https://stackoverflow.com/users/8400785/rahul-ojha-07" target="_blank"><i
-                        class="fab fa-stack-overflow"></i></a>
-                <a href="https://www.instagram.com/rahul_ojha_07/" target="_blank"><i class="fab fa-instagram"></i></a>
-            </div>
-<!--          <p> Favicon by <a href="https://www.flaticon.com/free-icons/coding" title="coding icons"> Erix - Flaticon</a></p>-->
-<!--          <a href="https://www.flaticon.com/free-icons/developer" title="developer icons">Developer icons created by Design Circle - Flaticon</a>-->
+  <footer class="footer-root">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-mark">&lt;/&gt;</span>
+          <span class="logo-text">Rahul Ojha</span>
         </div>
-    </footer>
-  </template>
-  
-  <script src="./FooterComponent.js"></script>
-  
-  <style src="./FooterComponent.scss" lang="scss"></style>
-  
+        <p class="brand-tagline">
+          {{ profile.title || 'Senior Software Engineer' }} &bull; Crafting scalable backends and distributed architectures.
+        </p>
+      </div>
+
+      <!-- Quick Nav Links -->
+      <ul class="footer-nav">
+        <li v-for="link in links" :key="link.id">
+          <a :href="'#' + link.id" class="footer-link">{{ link.label }}</a>
+        </li>
+      </ul>
+
+      <!-- Social Media Icons with UTM parameters -->
+      <div class="footer-social">
+        <a
+          v-for="(social, index) in profile.socialLinks"
+          :key="index"
+          :href="formatLink(social.url)"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-btn"
+          :aria-label="`Visit Rahul's ${social.platform} profile`"
+          :title="social.platform"
+        >
+          <i :class="social.icon"></i>
+        </a>
+      </div>
+
+      <!-- Copyright & Info -->
+      <div class="footer-bottom">
+        <p>&copy; {{ currentYear }} Rahul Ojha. All rights reserved. Built with Vue.js & Docker.</p>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<script src="./FooterComponent.js"></script>
+<style src="./FooterComponent.scss" lang="scss"></style>

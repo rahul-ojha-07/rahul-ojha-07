@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <script>
+      // Restore the theme before the first paint.
+      try {
+        if (localStorage.getItem('portfolio_theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#151525';
+        }
+      } catch { /* Storage may be disabled. */ }
+    </script>
+    <meta name="description" content="Senior Software Engineer with 6+ years of experience in Java, Spring Boot, microservices, distributed systems, Docker, and Kubernetes. Explore technical projects and achievements.">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="content-language" content="en">
+    <meta name="keywords" content="Rahul Ojha, senior software engineer, portfolio, Java Spring Boot Developer, backend developer, distributed systems, Apache Kafka, Docker, Kubernetes, cloud engineer, tech stack, Bengaluru">
+
+    <!-- Canonical URL for SEO -->
+    <link rel="canonical" href="https://rahulojha.in/">
+
+    <!-- Open Graph (OG) Tags for Social Sharing -->
+    <meta property="og:title" content="Rahul Ojha | Senior Software Engineer">
+    <meta property="og:description" content="Portfolio of Rahul Ojha, Senior Software Engineer specializing in scalable backends, distributed systems, Java, Spring Boot, and cloud architecture.">
+    <meta property="og:image" content="https://rahulojha.in/images/profile.jpeg">
+    <meta property="og:url" content="https://rahulojha.in/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card (For Twitter Sharing) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rahul Ojha | Senior Software Engineer">
+    <meta name="twitter:description" content="Explore projects and technical achievements of Rahul Ojha, Senior Software Engineer specializing in backend architecture and cloud technologies.">
+    <meta name="twitter:image" content="https://rahulojha.in/images/profile.jpeg">
+
+    <meta name="author" content="Rahul Ojha">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/icon" href="./favicons/favicon.ico"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicons/favicon-16x16.png">
+    <link rel="manifest" href="./favicons/site.webmanifest">
+    <title>Rahul Ojha | Senior Software Engineer</title>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Rahul Ojha",
+            "url": "https://rahulojha.in",
+            "sameAs": [
+                "https://www.linkedin.com/in/rahulojha07",
+                "https://github.com/rahul-ojha-07"
+            ],
+            "jobTitle": "Senior Software Engineer",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Morgan Stanley"
+            },
+            "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "Netaji Subhash Engineering College"
+            },
+            "knowsAbout": ["Java", "Spring Boot", "Microservices", "Apache Kafka", "Docker", "Kubernetes", "Distributed Systems", "Cloud Technologies", "MySQL", "PostgreSQL", "Redis", "Couchbase"],
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Bengaluru",
+                "addressRegion": "Karnataka",
+                "addressCountry": "India"
+            },
+            "description": "Rahul Ojha is a Senior Software Engineer specializing in Java, Spring Boot, distributed architectures, Docker, and Kubernetes with 6+ years of experience.",
+            "image": "https://rahulojha.in/images/profile.jpeg"
+        }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but Rahul Ojha's portfolio doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

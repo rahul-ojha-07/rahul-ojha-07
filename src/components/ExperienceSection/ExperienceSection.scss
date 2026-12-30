@@ -1,136 +1,602 @@
-@import "../../styles/variables";
 .experience-section {
-    background: var(--background-color);
-    color: var(--text-color);
-    padding: 4rem 2rem;
-    text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px var(--box-shadow-color);
-    max-width: 2000px;
-    margin: 4rem auto;
-    width: 90%;
+  max-width: 1180px;
 }
 
-.experience-content h2 {
-    font-size: 2.8rem;
-    margin-bottom: 2rem;
-    color: var(--primary-color);
+/* ==========================================================================
+   Alternating Two-Sided Timeline Architecture
+   Central vertical spine with milestones alternating Left and Right.
+   ========================================================================== */
+$marker-size: 42px;
+$marker-radius: 21px;
+
+.experience-timeline {
+  position: relative;
+  padding: 1.5rem 0;
+
+  /* Central glowing vertical spine track */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 2rem;
+    bottom: 2rem;
+    width: 3px;
+    background: var(--border-subtle);
+    border-radius: 3px;
+    z-index: 1;
+  }
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  margin-bottom: 3.5rem;
+  box-sizing: border-box;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 1st, 3rd, 5th ... Left side item */
+  &.timeline-item-left {
+    left: 0;
+    padding-right: 3.25rem;
+
+    .timeline-marker {
+      right: -$marker-radius;
+      left: auto;
+
+      /* Horizontal connector from marker leftwards into the card */
+      &::after {
+        content: "";
+        position: absolute;
+        right: 100%;
+        left: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(3.25rem - #{$marker-radius});
+        height: 2px;
+        background: var(--border-subtle);
+        transition: background var(--transition-normal);
+      }
+    }
+  }
+
+  /* 2nd, 4th, 6th ... Right side item */
+  &.timeline-item-right {
+    left: 50%;
+    padding-left: 3.25rem;
+
+    .timeline-marker {
+      left: -$marker-radius;
+      right: auto;
+
+      /* Horizontal connector from marker rightwards into the card */
+      &::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        right: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(3.25rem - #{$marker-radius});
+        height: 2px;
+        background: var(--border-subtle);
+        transition: background var(--transition-normal);
+      }
+    }
+  }
+}
+
+/* Milestone Marker sitting on the central vertical spine */
+.timeline-marker {
+  position: absolute;
+  top: 2rem;
+  width: $marker-size;
+  height: $marker-size;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  box-shadow: 0 0 0 5px var(--bg-primary), var(--shadow-sm);
+  z-index: 3;
+  transition: all var(--transition-normal);
+
+  .marker-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: transform var(--transition-normal);
+  }
+
+  &.is-current {
+    background: var(--color-primary);
+    color: var(--text-inverse);
+    box-shadow: 0 0 0 5px var(--bg-primary), 0 0 16px var(--color-primary-glow);
+  }
+
+  .marker-pulse-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary);
+    animation: timelinePulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+.timeline-item:hover .timeline-marker,
+.timeline-item.is-expanded .timeline-marker {
+  transform: scale(1.12);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 0 0 5px var(--bg-primary), var(--shadow-glow);
+
+  .marker-dot {
+    transform: scale(1.05);
+  }
+
+  &::after {
+    background: var(--color-primary);
+  }
+}
+
+@keyframes timelinePulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Experience Card
+   ========================================================================== */
+.experience-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &.is-expanded {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-glow), var(--shadow-xl);
+  }
+}
+
+/* Card Inner Layout (2 sections: Left logo & Right text) */
+.card-inner-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+/* Logo Column (Left when collapsed, Centered Top when expanded) */
+.logo-column {
+  width: 135px;
+  min-width: 135px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-box {
+  width: 100%;
+  height: 95px;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem;
+  overflow: hidden;
+  will-change: transform;
+
+  .company-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .company-logo-fallback {
+    color: var(--color-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+
+    i {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+/* Content Column (Right when collapsed, Underneath when expanded) */
+.content-column {
+  flex-grow: 1;
+  min-width: 0;
+  will-change: transform;
+}
+
+/* Role Header */
+.role-header {
+  margin-bottom: 0.75rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+
+  .role-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .role-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
 }
 
-.experience-item {
+.meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .meta-icon {
+    color: var(--color-primary);
+    font-size: 0.8rem;
+  }
+
+  .meta-bullet {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+
+  .company-name strong {
+    color: var(--text-primary);
+  }
+
+  .dates {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+}
+
+/* Short Description */
+.short-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 1.15rem;
+}
+
+/* Toggle Action Bar */
+.toggle-action-bar {
+  display: flex;
+  align-items: center;
+
+  .btn-toggle-expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1.15rem;
+    background: var(--bg-alt);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    font-size: 0.825rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+
+      .icon-circle {
+        background: var(--color-primary);
+        color: var(--text-inverse);
+      }
+    }
+
+    .icon-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      transition: all var(--transition-fast);
+
+      .chevron-icon {
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &.rotated {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+}
+
+/* Expandable Panel */
+.expandable-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+
+  &.open {
+    max-height: 2000px;
+    opacity: 1;
+    transition: max-height 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, opacity 0.45s ease 0.18s;
+  }
+}
+
+.expanded-inner-body {
+  padding-top: 1.75rem;
+  margin-top: 1.25rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+
+  .details-heading {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    i {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.full-overview p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.achievements-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  li {
     display: flex;
     align-items: flex-start;
-    padding: 2rem 0;
-    position: relative;
-    margin-bottom: 4rem;
-    width: 100%;
+    gap: 0.65rem;
+    font-size: 0.925rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+
+    .check-icon {
+      color: var(--color-success);
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+  }
 }
 
-.experience-content-wrapper {
-    display: flex;
-    align-items: center; 
-    gap: 1rem;
-    width: 100%;
-    margin-left: 40px; 
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  .skill-chip {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-alt);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition-fast);
+
+    &:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+      transform: translateY(-1px);
+    }
+  }
 }
 
-.experience-icon {
-    background-color: var(--primary-color);
-    color: var(--button-text-color);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    justify-content: center;
+/* ==========================================================================
+   Expanded Card State Transformation
+   When .is-expanded is present, logo moves to top & becomes big!
+   FLIP handles the seamless sliding from left-to-top and right-to-bottom.
+   ========================================================================== */
+.experience-card.is-expanded {
+  .card-inner-layout {
+    flex-direction: column;
     align-items: center;
-    font-size: 1.5rem;
-    box-shadow: 0 4px 10px var(--box-shadow-color-2);
-    flex-shrink: 0;
-    
-}
+    gap: 1.5rem;
+  }
 
-
-.experience-item::before {
-    content: '';
-    position: absolute;
-    left: 20px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background-color: var(--primary-color);
-}
-
-.experience-details {
-    text-align: left;
-    flex-grow: 1;
-}
-
-.experience-details h4 {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    color: var(--text-color);
-    margin-top: 0; 
-}
-
-.experience-details .date {
-    font-style: italic;
-    color: var(--grey-text-color);
-    margin-bottom: 1rem;
-}
-
-.experience-details p {
-    font-size: 1.1rem;
-    color: var(--text-color);
-    line-height: 1.6;
-}
-
-.achievements {
-    list-style: disc;
-    padding-left: 20px;
-    margin: 1rem 0;
-    color: var(--text-color);
-}
-
-.achievements li {
-    margin-bottom: 0.5rem;
-}
-
-.skills {
+  .logo-column {
+    width: 100%;
+    min-width: 0;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
 
-.skill {
-    background-color: var(--primary-color);
-    color: var(--button-text-color);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    transition: background-color 0.3s ease;
-}
+    .logo-box {
+      width: 230px;
+      height: 115px;
+      padding: 1.15rem;
+      border-radius: var(--radius-lg);
+      border-color: var(--color-primary-light);
+      box-shadow: var(--shadow-glow), var(--shadow-md);
 
-.skill:hover {
-    background-color: var(--hover-color);
-}
-
-
-@media (max-width: 768px) {
-    .experience-item {
-        flex-direction: column;
-        align-items: flex-start;
+      .company-logo-img {
+        transform: scale(1.1);
+      }
     }
+  }
 
-    .experience-item::before {
-        left: 0;
-    }
-
-    .experience-content-wrapper {
-        margin-left: 20px;
-    }
+  .content-column {
+    width: 100%;
+  }
 }
 
+/* ==========================================================================
+   Tablet & Mobile Responsiveness
+   On screens <= 900px, collapse into a clean single-rail vertical timeline.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .experience-timeline {
+    padding-left: 3rem;
 
+    &::before {
+      left: 18px;
+      transform: none;
+    }
+  }
 
+  .timeline-item {
+    width: 100% !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-bottom: 2.5rem;
+
+    &.timeline-item-left,
+    &.timeline-item-right {
+      .timeline-marker {
+        left: -3rem;
+        right: auto;
+        top: 1.75rem;
+
+        &::after {
+          left: 100%;
+          right: auto;
+          width: calc(3rem - #{$marker-radius});
+          background: var(--border-subtle);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .experience-timeline {
+    padding-left: 2.5rem;
+
+    &::before {
+      left: 14px;
+    }
+  }
+
+  .timeline-item {
+    &.timeline-item-left,
+    &.timeline-item-right {
+      .timeline-marker {
+        width: 32px;
+        height: 32px;
+        left: -2.5rem;
+        top: 1.5rem;
+        box-shadow: 0 0 0 4px var(--bg-primary), var(--shadow-sm);
+
+        .marker-dot i {
+          font-size: 0.75rem;
+        }
+
+        &::after {
+          width: calc(2.5rem - 16px);
+        }
+      }
+    }
+  }
+
+  .experience-card {
+    padding: 1.35rem;
+  }
+
+  .card-inner-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .logo-column {
+    width: 100%;
+    min-width: 0;
+
+    .logo-box {
+      width: 180px;
+      height: 90px;
+    }
+  }
+}
