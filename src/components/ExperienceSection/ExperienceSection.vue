@@ -4,7 +4,7 @@
       <span class="section-tag">Career Journey</span>
       <h2>Professional Experience</h2>
       <p class="section-desc">
-        Production track record designing and maintaining enterprise backends, distributed data pipelines, and cloud microservices.
+        I’ve built financial event pipelines, e-commerce services and retail checkout systems.
       </p>
     </div>
 
@@ -41,6 +41,8 @@
                 :src="job.logo"
                 :alt="`${job.company} logo`"
                 class="company-logo-img"
+                width="160"
+                height="64"
                 loading="lazy"
                 @error="onLogoError(index)"
               />
@@ -112,7 +114,6 @@
               class="expandable-panel"
               :class="{ 'open': isExpanded(index) }"
               role="region"
-              :aria-hidden="!isExpanded(index)"
             >
               <div class="expanded-inner-body">
                 <!-- Full Description if distinct -->

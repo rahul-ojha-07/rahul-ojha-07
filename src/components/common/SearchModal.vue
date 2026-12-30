@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#modals">
     <Transition name="search-fade">
       <div
         v-if="isOpen"

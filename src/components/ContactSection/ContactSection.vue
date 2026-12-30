@@ -2,7 +2,7 @@
   <section id="contact" class="section-wrapper contact-section">
     <div class="section-header">
       <span class="section-tag">Get in Touch</span>
-      <h2>Let's talk</h2>
+      <h2>Contact Rahul Ojha</h2>
       <p class="section-desc">
         Have a question about my work or a role in mind? Send me a message.
       </p>
@@ -15,7 +15,7 @@
         <div class="info-card">
           <div class="info-icon"><i class="fas fa-envelope"></i></div>
           <div class="info-text">
-            <h4>Email</h4>
+            <h3>Email</h3>
             <a href="mailto:contact@rahulojha.in">contact@rahulojha.in</a>
           </div>
         </div>
@@ -23,7 +23,7 @@
         <div class="info-card">
           <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
           <div class="info-text">
-            <h4>Location</h4>
+            <h3>Location</h3>
             <p>{{ profile.location || 'Bengaluru, Karnataka, India' }}</p>
           </div>
         </div>
@@ -31,7 +31,7 @@
         <div class="info-card">
           <div class="info-icon"><i class="fas fa-briefcase"></i></div>
           <div class="info-text">
-            <h4>Current Focus</h4>
+            <h3>Current Focus</h3>
             <p>{{ profile.company || 'Rakuten India' }} &bull; Senior Software Engineer</p>
           </div>
         </div>
@@ -39,7 +39,7 @@
         <div class="info-card highlight">
           <div class="info-icon"><i class="fas fa-bolt"></i></div>
           <div class="info-text">
-            <h4>Response Commitment</h4>
+            <h3>Response Commitment</h3>
             <p>Guaranteed response within 24-48 business hours.</p>
           </div>
         </div>

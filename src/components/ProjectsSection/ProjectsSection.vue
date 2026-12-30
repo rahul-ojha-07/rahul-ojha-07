@@ -4,7 +4,7 @@
       <span class="section-tag">Portfolio Work</span>
       <h2>Featured Engineering Projects</h2>
       <p class="section-desc">
-        A selection of open-source tools, distributed architectures, and web utilities I've engineered.
+        Explore my Java and Spring Boot projects, from a Telegram weather bot to Kafka microservices on Kubernetes.
       </p>
 
       <!-- Project Category Filters -->
@@ -40,7 +40,7 @@
 
     <!-- Projects Grid -->
     <div class="projects-grid">
-      <div
+      <article
         v-for="project in filteredProjects"
         :key="project.id || project.title"
         class="project-card"
@@ -51,6 +51,8 @@
             :src="project.image"
             :alt="`${project.title} Preview`"
             class="project-image"
+            width="1200"
+            height="600"
             loading="lazy"
           />
           <div v-if="project.featured" class="featured-badge">
@@ -88,7 +90,7 @@
               :title="`View ${project.title} source code on GitHub`"
             >
               <i class="fab fa-github"></i>
-              <span>GitHub</span>
+              <span>View source on GitHub</span>
             </a>
             <a
               v-if="project.liveDemo"
@@ -104,7 +106,7 @@
             </a>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 </template>

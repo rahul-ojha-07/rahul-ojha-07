@@ -25,9 +25,17 @@ Edit `sectionVisibility` at the top of [public/data.json](public/data.json). For
 
 The switches control the page, navigation, footer links, search results and related buttons. Hiding About also hides skills. Hiding Contact removes the floating contact button.
 
-Refresh the page after saving. On a deployed site, update the served `data.json` directly to skip rebuilding. If it fails to load, the site uses [src/assets/data.json](src/assets/data.json) bundled at build time. Keep its settings in sync for the same fallback behavior.
+Refresh the page after saving. The development server uses [src/assets/data.json](src/assets/data.json) if the request fails. Keep that fallback in sync.
 
 Hidden content remains in the downloadable JSON. Keep private information out of both files.
+
+## Search visibility and deployment
+
+`npm run build` renders the enabled sections and profile structured data into `dist/index.html` using [public/data.json](public/data.json). Deploy the complete `dist/` directory or rebuild the Docker image. The server only needs to serve static files.
+
+After the page opens, Vue checks the served `data.json` for edits. If the request fails, the built page stays visible. **Rebuild after content or visibility changes** to update what crawlers and visitors without JavaScript receive. Direct edits to a deployed JSON file only update the interactive page.
+
+Keep the title, description and social previews in [index.html](index.html) aligned with the profile. Each article's `link` should point to its own post. A link to the Medium profile is shown once for the section. The portfolio has one page, so the sitemap only lists the homepage.
 
 ## Optional contact form setup
 
@@ -48,6 +56,7 @@ Use your EmailJS **public key** for `VITE_EMAILJS_PUBLIC_KEY`. Vite includes the
 - `npm run type-check` checks TypeScript and Vue types.
 - `npm run lint` checks the code with ESLint. Add `-- --fix` to apply automatic fixes.
 - `npm run build` checks types and replaces the contents of `dist/` with a production build.
+- `npm run check:seo` checks the built HTML, metadata, section visibility, anchor links and local assets. It also runs during the production build.
 - `npm run preview` serves the production build locally at [http://localhost:4173](http://localhost:4173).
 
 ## Illustrations

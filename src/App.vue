@@ -34,7 +34,10 @@
       />
       <ExperienceSection v-if="visible.experience" :experiences="portfolioData.experiences || []" />
       <ProjectsSection v-if="visible.projects" :projects="portfolioData.projects || []" />
-      <ArticlesSection v-if="visible.articles" :articles="portfolioData.articles || []" />
+      <ArticlesSection v-if="visible.articles"
+        :articles="portfolioData.articles || []"
+        :medium-profile="portfolioData.profile?.socialLinks?.find(link => link.platform === 'Medium')?.url"
+      />
       <EducationSection v-if="visible.education" :educations="portfolioData.education || []" />
       <FaqSection v-if="visible.faq" :faqs="portfolioData.faqs || []" />
       <ContactSection v-if="visible.contact"
@@ -98,10 +101,11 @@ import CookieConsent from './components/common/CookieConsent.vue';
 import SearchModal from './components/common/SearchModal.vue';
 import ConfirmModal from './components/common/ConfirmModal.vue';
 
-import { usePortfolioData } from './services/dataService';
+import { usePortfolioData, type Portfolio } from './services/dataService';
 import { initializeUtmAutoTracker } from './utils/utmUtils';
 
-const { portfolioData, isLoading, loadError, fetchData } = usePortfolioData();
+const props = defineProps<{ initialData?: Portfolio }>();
+const { portfolioData, isLoading, loadError, fetchData } = usePortfolioData(props.initialData);
 const isSearchModalOpen = ref(false);
 
 const visible = computed(() => {
@@ -125,6 +129,7 @@ const navigation = [
   { id: 'experience', label: 'Experience', icon: 'fa-briefcase' },
   { id: 'projects', label: 'Projects', icon: 'fa-laptop-code' },
   { id: 'articles', label: 'Articles', icon: 'fa-newspaper' },
+  { id: 'education', label: 'Education', icon: 'fa-graduation-cap' },
   { id: 'faq', label: 'FAQ', icon: 'fa-question-circle' },
   { id: 'contact', label: 'Contact', icon: 'fa-envelope' },
 ] as const;

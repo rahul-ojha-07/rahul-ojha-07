@@ -6,7 +6,7 @@
     "projects": true,
     "articles": true,
     "education": true,
-    "faq": true,
+    "faq": false,
     "contact": true
   },
   "profile": {

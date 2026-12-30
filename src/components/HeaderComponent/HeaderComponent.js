@@ -7,7 +7,7 @@ export default {
   emits: ['open-search'],
   data() {
     return {
-      isDark: document.documentElement.dataset.theme === 'dark',
+      isDark: false,
       isScrolled: false,
       scrollProgress: 0,
       currentSection: null,
@@ -68,6 +68,7 @@ export default {
     }
   },
   mounted() {
+    this.isDark = document.documentElement.dataset.theme === 'dark';
     window.addEventListener('scroll', this.handleScroll, { passive: true });
     window.addEventListener('keydown', this.handleKeydown);
     this.handleScroll();

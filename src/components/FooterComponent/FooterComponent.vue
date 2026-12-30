@@ -36,7 +36,7 @@
 
       <!-- Copyright & Info -->
       <div class="footer-bottom">
-        <p>&copy; {{ currentYear }} Rahul Ojha. All rights reserved. Built with Vue.js & Docker.</p>
+        <p>&copy; <span data-allow-mismatch="text">{{ currentYear }}</span> Rahul Ojha. All rights reserved. Built with Vue.js & Docker.</p>
       </div>
     </div>
   </footer>

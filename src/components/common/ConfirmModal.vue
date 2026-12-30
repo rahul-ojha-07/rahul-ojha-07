@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body">
+  <Teleport to="#modals">
     <Transition name="fade">
       <div
         v-if="isOpen"

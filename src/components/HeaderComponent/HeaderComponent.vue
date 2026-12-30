@@ -14,7 +14,7 @@
     <nav class="navbar" aria-label="Main Navigation">
       <div class="logo">
         <a href="#portfolio-app" class="logo-link" @click="handleNavClick('#portfolio-app')">
-          <img src="/images/profile.jpeg" alt="" width="42" height="42" class="logo-photo" />
+          <img src="@/assets/profile.jpeg?w=126&h=126&format=webp" alt="" width="42" height="42" class="logo-photo" />
           <span class="logo-text">Rahul Ojha<span aria-hidden="true">.</span></span>
         </a>
       </div>

@@ -2,9 +2,12 @@
   <section id="articles" class="section-wrapper articles-section">
     <div class="section-header">
       <span class="section-tag">Technical Writings</span>
-      <h2>Engineering Insights</h2>
+      <h2>Backend Engineering Articles</h2>
       <p class="section-desc">
-        Deep dives into high-throughput systems, resilient microservice patterns, and real-world backend architectures.
+        Notes on Kafka consumers, distributed scheduling and SQL query performance.
+        <a v-if="mediumProfile" :href="formatLink(mediumProfile)" target="_blank" rel="noopener noreferrer">
+          See my writing on Medium
+        </a>
       </p>
     </div>
 
@@ -24,23 +27,25 @@
         </div>
 
         <h3 class="article-title">
-          <a :href="formatLink(article.link)" target="_blank" rel="noopener noreferrer">
+          <a v-if="article.link && article.link !== mediumProfile" :href="formatLink(article.link)" target="_blank" rel="noopener noreferrer">
             {{ article.title }}
           </a>
+          <template v-else>{{ article.title }}</template>
         </h3>
 
         <p class="article-summary">{{ article.summary }}</p>
 
         <div class="article-footer">
           <div class="timestamp-info">
-            <span class="published-date">
+            <time class="published-date" :datetime="article.publishedDate">
               <i class="far fa-calendar-alt"></i> {{ formatDate(article.publishedDate) }}
-            </span>
-            <span class="last-updated-badge" :title="`Full timestamp: ${article.lastUpdated}`">
+            </time>
+            <time class="last-updated-badge" :datetime="article.lastUpdated">
               <i class="fas fa-history"></i> Last updated: {{ formatDate(article.lastUpdated) }}
-            </span>
+            </time>
           </div>
           <a
+            v-if="article.link && article.link !== mediumProfile"
             :href="formatLink(article.link)"
             target="_blank"
             rel="noopener noreferrer"
@@ -62,6 +67,7 @@ import { appendUtmParameters } from '@/utils/utmUtils';
 export default {
   name: 'ArticlesSection',
   props: {
+    mediumProfile: String,
     articles: {
       type: Array,
       default: () => []
@@ -76,6 +82,7 @@ export default {
       try {
         const d = new Date(dateStr);
         return d.toLocaleDateString('en-US', {
+          timeZone: 'Asia/Kolkata',
           month: 'short',
           day: 'numeric',
           year: 'numeric'
