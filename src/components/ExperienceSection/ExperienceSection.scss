@@ -217,6 +217,10 @@ $marker-radius: 21px;
   overflow: hidden;
   will-change: transform;
 
+  &:has(.company-logo-img) {
+    background: #fff;
+  }
+
   .company-logo-img {
     max-width: 100%;
     max-height: 100%;
